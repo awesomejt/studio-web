@@ -1,0 +1,27 @@
+name: studio-web
+family: creator-studio
+description: Unified web console for courses, playlists, and videos — tracking, todos, settings.
+repo: github.com/<owner>/studio-web
+owner: Jason Taylor
+status: planned
+created: 2026-06-11
+language: typescript
+stack:
+  - typescript
+  - react
+  - vite
+  - tailwind
+  - node-24
+depends_on:
+  - repo: studio-shared
+    artifact: "@studio/ui-core (npm)"
+  - repo: studio-courses
+    artifact: API contract
+  - repo: studio-playlists
+    artifact: API contract
+  - repo: studio-videos
+    artifact: API contract
+consumed_by: []   # end-user app
+ports:
+  dev: 5173
+migrated_from: course-management/web-client
