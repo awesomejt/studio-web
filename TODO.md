@@ -29,3 +29,8 @@
 - [x] App-owned k8s base (Deployment + Service, `/` probes, static nginx)
 - [x] Register k8s base in studio-deploy test/prod overlays — vendored at studio-web-v0.1.0 (see studio-deploy k8s/apps/); verify ingress end-to-end once cluster provisioned
 - [ ] Playwright smoke (stretch)
+
+## Review follow-ups (2026-06-12, see ../REPORT.md)
+- [ ] Tests for CourseDetail / PlaylistDetail / VideoDetail pages (only 4 tests today)
+- [ ] UI for Todoist mapping endpoints (map-projects / map-structure / map-video-tasks)
+- [ ] Pagination-ready list pages once APIs grow limit/offset
