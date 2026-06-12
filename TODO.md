@@ -4,10 +4,10 @@
 > complete, studio-courses Phase 1 underway) and `ui-core-v0.1.0` is tagged.
 
 ## Phase 0 — Bootstrap
-- [ ] Vite + React + TS + Tailwind scaffold; eslint/typecheck/vitest CI; Dockerfile (static + nginx)
-- [ ] `@studio/ui-core` pin; dev proxy for the three APIs
-- [ ] App shell: nav, org switcher (localStorage + context), per-service status badges
-- [ ] `src/api/services.ts` + typed wrappers + vendored contract fixtures
+- [x] Vite + React + TS + Tailwind scaffold; eslint/typecheck/vitest CI; Dockerfile (static + nginx)
+- [x] `@studio/ui-core` local path pin; Vite dev proxy `/api/{service}` for the three APIs
+- [x] App shell: nav, org switcher (localStorage + context), per-service status badges
+- [x] `src/api/services.ts` + typed wrappers (videos.ts, playlists.ts, courses.ts) using openapi contracts
 
 ## Phase 1 — Videos section (first vertical slice)
 - [ ] VideoList with filters; VideoDetail: lifecycle, asset grid (ui-core AssetProgress), todos (ui-core TodoPanel), audit panel
