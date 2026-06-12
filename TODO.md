@@ -10,8 +10,9 @@
 - [x] `src/api/services.ts` + typed wrappers (videos.ts, playlists.ts, courses.ts) using openapi contracts
 
 ## Phase 1 — Videos section (first vertical slice)
-- [ ] VideoList with filters; VideoDetail: lifecycle, asset grid (ui-core AssetProgress), todos (ui-core TodoPanel), audit panel
-- [ ] Per-section error boundary pattern established here
+- [x] VideoList with filters (status, platform, q); useFetch/useFetchDeps hooks; videoStatus lib
+- [x] VideoDetail: inline status selector, AssetProgress (editable), TodoPanel, audit history
+- [x] ErrorBoundary per section; 4 vitest tests pass
 
 ## Phase 2 — Playlists section
 - [ ] PlaylistList; PlaylistDetail: ordered items, link state + snapshot staleness, reorder UX, add linked (video search) / placeholder

@@ -2,15 +2,16 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { OrgProvider, useOrg } from './contexts/OrgContext';
 import { setOrgResolver } from './api/services';
 import { Nav } from './components/Nav';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Dashboard } from './pages/Dashboard';
 import { CourseList } from './pages/courses/CourseList';
 import { PlaylistList } from './pages/playlists/PlaylistList';
 import { VideoList } from './pages/videos/VideoList';
+import { VideoDetail } from './pages/videos/VideoDetail';
 import { Settings } from './pages/Settings';
 
 function AppInner() {
   const { org } = useOrg();
-  // Keep the API client org resolver in sync with context.
   setOrgResolver(() => org);
 
   return (
@@ -19,9 +20,38 @@ function AppInner() {
       <main>
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/courses/*" element={<CourseList />} />
-          <Route path="/playlists/*" element={<PlaylistList />} />
-          <Route path="/videos/*" element={<VideoList />} />
+          <Route
+            path="/videos"
+            element={
+              <ErrorBoundary service="Videos">
+                <VideoList />
+              </ErrorBoundary>
+            }
+          />
+          <Route
+            path="/videos/:id"
+            element={
+              <ErrorBoundary service="Videos">
+                <VideoDetail />
+              </ErrorBoundary>
+            }
+          />
+          <Route
+            path="/playlists/*"
+            element={
+              <ErrorBoundary service="Playlists">
+                <PlaylistList />
+              </ErrorBoundary>
+            }
+          />
+          <Route
+            path="/courses/*"
+            element={
+              <ErrorBoundary service="Courses">
+                <CourseList />
+              </ErrorBoundary>
+            }
+          />
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>
