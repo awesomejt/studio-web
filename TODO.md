@@ -24,7 +24,7 @@
 - [x] Course todos + audit panels
 
 ## Phase 4 — Dashboard, settings, prod
-- [ ] Dashboard cross-domain summary
-- [ ] Settings pages per service + Todoist status/manual sync
+- [x] Dashboard cross-domain summary
+- [x] Settings pages per service + Todoist status/manual sync
 - [ ] k8s manifests; register in studio-deploy; ingress path config verified
 - [ ] Playwright smoke (stretch)
