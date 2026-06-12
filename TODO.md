@@ -19,9 +19,9 @@
 - [x] Refresh-snapshots (POST refresh-items) with per-item status badges; playlist todos via TodoPanel
 
 ## Phase 3 — Courses section
-- [ ] CourseList with roll-up %; CourseDetail tree (chapters/lessons, reorder)
-- [ ] LessonDetail: status, asset grid, instructors
-- [ ] Course todos + audit panels
+- [x] CourseList with roll-up %; CourseDetail tree (chapters/lessons, reorder)
+- [x] LessonDetail: status, asset grid, instructors
+- [x] Course todos + audit panels
 
 ## Phase 4 — Dashboard, settings, prod
 - [ ] Dashboard cross-domain summary
