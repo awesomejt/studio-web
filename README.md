@@ -25,6 +25,18 @@ courses, playlists, and videos in one session.
 * [MEMORY.md](MEMORY.md) — seeded decisions and context
 * [project.yaml](project.yaml) — machine-readable project metadata
 
+## Deployment
+
+`k8s/base` contains the app-owned Kubernetes base consumed by `studio-deploy`. The web
+image serves static assets through nginx on port 80 and expects deploy ingress to route
+browser `/api/{courses,playlists,videos}` traffic to the API services.
+
+Validate the base with:
+
+```bash
+kubectl kustomize k8s/base
+```
+
 ## Origin
 
 Successor to the monorepo's `web-client`. Page structure (Dashboard, Courses/Detail,

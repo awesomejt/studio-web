@@ -24,7 +24,7 @@ studio-web/
     hooks/                       # useFetch-style data hooks per service
   index.html  vite.config.ts  tailwind.config.js  package.json
   Dockerfile                     # static build + nginx (pattern from monorepo web Dockerfile)
-  k8s/                           # base + overlays, composed by studio-deploy
+  k8s/base/                      # app-owned Kubernetes base, composed by studio-deploy
 ```
 
 ## API access
@@ -52,6 +52,13 @@ studio-web/
 - Vitest + Testing Library for pages/components (API wrappers mocked).
 - Contract fixtures vendored from app repos for wrapper tests.
 - CI: typecheck, lint (eslint), test, build, image build.
+
+## Kubernetes
+
+The app-owned base is environment-neutral. `studio-deploy` owns namespaces, ingress, API
+routing, and environment overlays, then references this base by immutable release tag.
+The base exposes a ClusterIP Service on port 80 and uses `/` readiness and liveness
+probes because the static nginx image has no separate health endpoint.
 
 ## Configuration
 

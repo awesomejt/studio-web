@@ -26,5 +26,6 @@
 ## Phase 4 — Dashboard, settings, prod
 - [x] Dashboard cross-domain summary
 - [x] Settings pages per service + Todoist status/manual sync
-- [ ] k8s manifests; register in studio-deploy; ingress path config verified
+- [x] App-owned k8s base (Deployment + Service, `/` probes, static nginx)
+- [ ] Register k8s base in studio-deploy test/prod overlays after release tag exists; verify ingress `/` + `/api/{service}`
 - [ ] Playwright smoke (stretch)
