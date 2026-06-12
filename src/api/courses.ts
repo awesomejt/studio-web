@@ -78,6 +78,13 @@ export const coursesApi = {
   progress: (id: number) => api<CourseProgress>(`/courses/${id}/progress`),
   chapters: (id: number) => api<Chapter[]>(`/courses/${id}/chapters`),
   lessons: (chapterId: number) => api<Lesson[]>(`/chapters/${chapterId}/lessons`),
+  getLesson: (lessonId: number) => api<Lesson>(`/lessons/${lessonId}`),
   updateLesson: (lessonId: number, body: Partial<Lesson>) =>
     api<Lesson>(`/lessons/${lessonId}`, { method: 'PUT', body: JSON.stringify(body) }),
+  reorderChapters: (courseId: number, ids: number[]) =>
+    api<void>(`/courses/${courseId}/chapters/order`, { method: 'PUT', body: JSON.stringify({ ids }) }),
+  reorderLessons: (chapterId: number, ids: number[]) =>
+    api<void>(`/chapters/${chapterId}/lessons/order`, { method: 'PUT', body: JSON.stringify({ ids }) }),
+  updateLessonAsset: (lessonId: number, assetType: string, progress: string) =>
+    api<LessonAsset>(`/lessons/${lessonId}/assets/${assetType}`, { method: 'PUT', body: JSON.stringify({ progress }) }),
 };

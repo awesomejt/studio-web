@@ -5,6 +5,8 @@ import { Nav } from './components/Nav';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Dashboard } from './pages/Dashboard';
 import { CourseList } from './pages/courses/CourseList';
+import { CourseDetail } from './pages/courses/CourseDetail';
+import { LessonDetail } from './pages/courses/LessonDetail';
 import { PlaylistList } from './pages/playlists/PlaylistList';
 import { PlaylistDetail } from './pages/playlists/PlaylistDetail';
 import { VideoList } from './pages/videos/VideoList';
@@ -54,10 +56,26 @@ function AppInner() {
             }
           />
           <Route
-            path="/courses/*"
+            path="/courses"
             element={
               <ErrorBoundary service="Courses">
                 <CourseList />
+              </ErrorBoundary>
+            }
+          />
+          <Route
+            path="/courses/:id"
+            element={
+              <ErrorBoundary service="Courses">
+                <CourseDetail />
+              </ErrorBoundary>
+            }
+          />
+          <Route
+            path="/courses/:courseId/lessons/:lessonId"
+            element={
+              <ErrorBoundary service="Courses">
+                <LessonDetail />
               </ErrorBoundary>
             }
           />
