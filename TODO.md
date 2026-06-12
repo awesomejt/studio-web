@@ -15,8 +15,8 @@
 - [x] ErrorBoundary per section; 4 vitest tests pass
 
 ## Phase 2 — Playlists section
-- [ ] PlaylistList; PlaylistDetail: ordered items, link state + snapshot staleness, reorder UX, add linked (video search) / placeholder
-- [ ] Refresh-snapshots action with per-item report rendering
+- [x] PlaylistList; PlaylistDetail: ordered items, link/placeholder state, staleness indicator, up/down reorder, add item (video search or placeholder)
+- [x] Refresh-snapshots (POST refresh-items) with per-item status badges; playlist todos via TodoPanel
 
 ## Phase 3 — Courses section
 - [ ] CourseList with roll-up %; CourseDetail tree (chapters/lessons, reorder)

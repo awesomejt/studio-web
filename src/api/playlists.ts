@@ -31,6 +31,11 @@ export interface Playlist {
   updated_at?: string;
 }
 
+export interface RefreshReport {
+  refreshed: number;
+  items: Array<{ item_id: number; status: string; video_ref_id?: number }>;
+}
+
 const api = playlistsClient.fetch;
 
 export const playlistsApi = {
@@ -49,14 +54,11 @@ export const playlistsApi = {
     api<PlaylistItem>(`/playlists/${id}/items`, { method: 'POST', body: JSON.stringify(body) }),
   removeItem: (id: number, itemId: number) =>
     api<void>(`/playlists/${id}/items/${itemId}`, { method: 'DELETE' }),
-  reorder: (id: number, itemIds: number[]) =>
-    api<PlaylistItem[]>(`/playlists/${id}/reorder`, {
-      method: 'POST',
-      body: JSON.stringify({ item_ids: itemIds }),
+  reorder: (id: number, ids: number[]) =>
+    api<PlaylistItem[]>(`/playlists/${id}/items/order`, {
+      method: 'PUT',
+      body: JSON.stringify({ ids }),
     }),
   refresh: (id: number) =>
-    api<{ results: Array<{ item_id: number; status: string }> }>(
-      `/playlists/${id}/refresh`,
-      { method: 'POST' },
-    ),
+    api<RefreshReport>(`/playlists/${id}/refresh-items`, { method: 'POST' }),
 };

@@ -6,6 +6,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Dashboard } from './pages/Dashboard';
 import { CourseList } from './pages/courses/CourseList';
 import { PlaylistList } from './pages/playlists/PlaylistList';
+import { PlaylistDetail } from './pages/playlists/PlaylistDetail';
 import { VideoList } from './pages/videos/VideoList';
 import { VideoDetail } from './pages/videos/VideoDetail';
 import { Settings } from './pages/Settings';
@@ -37,10 +38,18 @@ function AppInner() {
             }
           />
           <Route
-            path="/playlists/*"
+            path="/playlists"
             element={
               <ErrorBoundary service="Playlists">
                 <PlaylistList />
+              </ErrorBoundary>
+            }
+          />
+          <Route
+            path="/playlists/:id"
+            element={
+              <ErrorBoundary service="Playlists">
+                <PlaylistDetail />
               </ErrorBoundary>
             }
           />
