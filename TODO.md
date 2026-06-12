@@ -27,5 +27,5 @@
 - [x] Dashboard cross-domain summary
 - [x] Settings pages per service + Todoist status/manual sync
 - [x] App-owned k8s base (Deployment + Service, `/` probes, static nginx)
-- [ ] Register k8s base in studio-deploy test/prod overlays after release tag exists; verify ingress `/` + `/api/{service}`
+- [x] Register k8s base in studio-deploy test/prod overlays — vendored at studio-web-v0.1.0 (see studio-deploy k8s/apps/); verify ingress end-to-end once cluster provisioned
 - [ ] Playwright smoke (stretch)
