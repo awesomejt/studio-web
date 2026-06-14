@@ -7,6 +7,12 @@ const VIDEOS_URL = process.env.VITE_VIDEOS_API_URL ?? 'http://localhost:5003';
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    // @studio/ui-core has its own node_modules/react; force vitest to use a
+    // single React instance from studio-web to avoid the "hooks called on null"
+    // error that occurs when two React copies are loaded.
+    dedupe: ['react', 'react-dom'],
+  },
   server: {
     host: true,
     port: 3000,
