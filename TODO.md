@@ -36,6 +36,6 @@
 - [ ] Pagination-ready list pages once APIs grow limit/offset
 
 ## Review follow-ups (2026-07-12, see ../REPORT.md)
-- [ ] Add lint+test CI workflow (.github/workflows/ci.yaml running eslint, tsc --noEmit, vitest) — repo has release.yaml only
+- [x] Add lint+test CI workflow (.github/workflows/ci.yaml running eslint, tsc --noEmit, vitest, vite build)
 - [ ] VideoDetail render tests (remaining slice of June T3)
 - [ ] Content calendar / kanban-by-status view once APIs grow target_publish_at (REPORT.md §3.2) — Dashboard already aggregates cross-domain

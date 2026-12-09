@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  lint-test-build:
+    name: Lint, typecheck, test, and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout studio-web
+        uses: actions/checkout@v4
+        with:
+          path: studio-web
+
+      - name: Checkout studio-shared
+        uses: actions/checkout@v4
+        with:
+          repository: awesomejt/studio-shared
+          path: studio-shared
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+
+      - name: Build @studio/ui-core
+        working-directory: studio-shared/typescript/ui-core
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install studio-web dependencies
+        working-directory: studio-web
+        run: npm ci
+
+      - name: ESLint
+        working-directory: studio-web
+        run: npm run lint
+
+      - name: Typecheck
+        working-directory: studio-web
+        run: npx tsc --noEmit
+
+      - name: Vitest
+        working-directory: studio-web
+        run: npm test
+
+      - name: Production build
+        working-directory: studio-web
+        run: npm run build
