@@ -14,7 +14,10 @@ export function OrgProvider({ children }: { children: ReactNode }) {
 
   function setOrg(next: string) {
     const key = next.trim().toLowerCase();
-    localStorage.setItem('organization', key);
+    const storage = typeof window !== 'undefined' ? window.localStorage : undefined;
+    if (storage && typeof storage.setItem === 'function') {
+      storage.setItem('organization', key);
+    }
     setOrgState(key);
   }
 

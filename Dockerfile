@@ -5,7 +5,7 @@
 # into /studio-shared/typescript/ui-core so npm install can resolve it from /app.
 
 # Build stage
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 
 # ui-core local path dep first — resolves file:../studio-shared/typescript/ui-core from /app
