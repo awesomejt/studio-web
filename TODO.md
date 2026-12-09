@@ -31,11 +31,11 @@
 - [ ] Playwright smoke (stretch)
 
 ## Review follow-ups (2026-06-12, see ../REPORT.md)
-- [~] Tests for CourseDetail / PlaylistDetail / VideoDetail pages — CourseDetail + PlaylistDetail done 2026-06-14 (21 tests total); **VideoDetail still untested**
+- [x] Tests for CourseDetail / PlaylistDetail / VideoDetail pages (25 tests total)
 - [ ] UI for Todoist mapping endpoints (map-projects / map-structure / map-video-tasks)
 - [ ] Pagination-ready list pages once APIs grow limit/offset
 
 ## Review follow-ups (2026-07-12, see ../REPORT.md)
 - [x] Add lint+test CI workflow (.github/workflows/ci.yaml running eslint, tsc --noEmit, vitest, vite build)
-- [ ] VideoDetail render tests (remaining slice of June T3)
+- [x] VideoDetail render + interaction tests (remaining slice of June T3)
 - [ ] Content calendar / kanban-by-status view once APIs grow target_publish_at (REPORT.md §3.2) — Dashboard already aggregates cross-domain
